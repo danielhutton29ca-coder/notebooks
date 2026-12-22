@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install nbconvert ipykernel numpy matplotlib xarray cfgrib eccodes cartopy ecmwf-opendata
-      - run: jupyter nbconvert --to html --execute --no-input --ExecutePreprocessor.timeout=900 content/notebook.ipynb --output-dir site --output index
+      - run: jupyter nbconvert --to html --execute --no-input --ExecutePreprocessor.timeout=900 content/Weather_Forecast_ECMWF.ipynb --output-dir site --output index
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
