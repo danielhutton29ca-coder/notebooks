@@ -1,9 +1,7 @@
-name: Publish forecast maps
+name: Publish JupyterLite
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "0 9 * * *"   # daily, 09:00 UTC
   workflow_dispatch:
 
 permissions:
@@ -17,17 +15,11 @@ jobs:
     environment:
       name: github-pages
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - run: jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=900 content/Weather_Forecast_ECMWF.ipynb
-      - run: jupyter nbconvert --to html --no-input content/Weather_Forecast_ECMWF.ipynb --output-dir site --output index
-      - run: pip install jupyterlite-core jupyterlite-pyodide-kernel jupyter-server
-      - run: jupyter lite build --contents content --output-dir site/jupyter
-      - uses: actions/upload-pages-artifact@v3
-      
+      - run: pip install jupyterlite-core jupyterlite-pyodide-kernel
+      - run: jupyter lite build --output-dir site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
